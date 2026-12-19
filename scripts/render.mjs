@@ -2,8 +2,12 @@
 import {fork,spawn} from 'node:child_process'
 import {problems,render} from '../server/config.mjs'
 import {flush} from '../server/mail.mjs'
-if(!render||process.env.MEDIA_URL!=='http://127.0.0.1:8080'||problems().length){
- console.error('Render configuration incomplete. Check private settings with npm run render:check.')
+const issues=problems()
+if(!render)issues.push('DEPLOYMENT must be render')
+if(process.env.MEDIA_URL!=='http://127.0.0.1:8080')issues.push('MEDIA_URL must use the configured local worker port')
+if(issues.length){
+ console.error('Render configuration incomplete. Check the service Environment variables.')
+ for(const issue of new Set(issues))console.error('- '+issue)
  process.exit(1)
 }
 let web,timer,closing=false,sending=false

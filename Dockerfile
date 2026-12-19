@@ -14,7 +14,7 @@ RUN npm run build
 FROM base AS runtime
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg ca-certificates \
     && rm -rf /var/lib/apt/lists/*
-ENV NODE_ENV=production DEPLOYMENT=render
+ENV NODE_ENV=production DEPLOYMENT=render MODE=live MAIL_TRANSPORT=gmail MEDIA_URL=http://127.0.0.1:8080
 COPY --from=build --chown=node:node /app/.next ./.next
 COPY public ./public
 COPY next.config.mjs ./

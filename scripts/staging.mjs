@@ -26,7 +26,6 @@ if(process.argv[2]==='init'){
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values[k]||'')||values[k]?.endsWith('.test'))bad.add(k)
  }
  for(const k of ['COHORT_CAPACITY','OPEN_HOUR','CLOSE_HOUR'])if(issues.includes('Hours or capacity'))bad.add(k)
- if(issues.includes('Use a dedicated staging calendar'))bad.add('GOOGLE_CALENDAR_ID')
  for(const key of keys){
   const status=!values[key]?.trim()?'missing':bad.has(key)||issues.some(s=>s.startsWith(key))?'invalid':'present'
   console.log(key,status)

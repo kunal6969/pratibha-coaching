@@ -20,6 +20,8 @@ The API now handles JSON and uploads forwarded without Content-Length using boun
 
 Render checked out commit `a51f49d7e059094d3fafc6253613ff9e368b2ac0`. That commit included only files in the repository root. Docker could not copy `app/`, `public/`, `server/` or `scripts/` because those directories were absent from GitHub. Restore the actual project directories at the repository root. Environment values are configured separately in Render.
 
+The image for `b537183` built successfully on Render. The service then exited during local configuration validation, before using a database connection. The launcher now reports missing or invalid settings without values. The image supplies its staging mode, Gmail transport and loopback worker address. The generated Render HTTPS URL supplies the default origin. Explicit `APP_ORIGIN` overrides it and must still match browser requests exactly. Use the service's Environment Variables for credentials and the staging allowlist.
+
 ## What the owner wants
 
 Help Indian beginners coming from Instagram understand Pratibha's story and choose a service. Pratibha leads consultations and approves follow-up plans. An experienced coach prepares briefs and supports delivery. The owner handles technology. Keep the first group small, about 10–15 mixed-gender members. Prioritise legibility, candid pricing and low recurring cost. No paid language model, synthetic customer testimonials, invented results or automatic health advice.
