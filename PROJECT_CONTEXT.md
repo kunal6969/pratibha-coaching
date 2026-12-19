@@ -14,6 +14,12 @@ Use `MODE=local` and the original `.env.local` for rehearsal. `npm run render:in
 
 The Render changes passed nine local tests and an isolated Next build. The sandbox initially prevented pg_ctl startup. The approved disposable Postgres run passed with local worker and mocked cloud APIs. 100 simultaneous API reads across 1,000 synthetic sessions had p95 of 82 ms. Live Render capacity, Docker boot, Supabase connections, cloud restore and provider delivery remain untested. Northflank references below are historical.
 
+The follow-up review verified signed Supabase S3 bucket access and denial of an unsigned request. A read-only database connection stopped at TLS certificate verification while `DATABASE_CA` was missing. Obtain the official project CA using [the Render setup guide](RENDER.md) and recheck the schema and grants. A hosted URL was unavailable during the review. The ignored environment files were untouched.
+
+The API now handles JSON and uploads forwarded without Content-Length using bounded reads. Invalid payloads get client errors. A committed order keeps its success status when the immediate email retry fails. The portal shows a readable fallback for non-JSON error responses. Eleven automated tests and an isolated production build passed. The browser walkthrough ran at 390, 820, and 1440 px with synthetic users, receipts and voice notes. Local rehearsal emails were captured in the private log.
+
+Render checked out commit `a51f49d7e059094d3fafc6253613ff9e368b2ac0`. That commit included only files in the repository root. Docker could not copy `app/`, `public/`, `server/` or `scripts/` because those directories were absent from GitHub. Restore the actual project directories at the repository root. Environment values are configured separately in Render.
+
 ## What the owner wants
 
 Help Indian beginners coming from Instagram understand Pratibha's story and choose a service. Pratibha leads consultations and approves follow-up plans. An experienced coach prepares briefs and supports delivery. The owner handles technology. Keep the first group small, about 10–15 mixed-gender members. Prioritise legibility, candid pricing and low recurring cost. No paid language model, synthetic customer testimonials, invented results or automatic health advice.

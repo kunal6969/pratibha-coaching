@@ -1,0 +1,18 @@
+{
+  "job": {
+    "title": "Pratibha Coaching preview availability",
+    "url": "https://replace-with-your-render-preview.invalid/",
+    "enabled": false,
+    "saveResponses": false,
+    "requestMethod": 0,
+    "schedule": {
+      "timezone": "Asia/Kolkata",
+      "expiresAt": 0,
+      "hours": [-1],
+      "mdays": [-1],
+      "minutes": [0, 10, 20, 30, 40, 50],
+      "months": [-1],
+      "wdays": [-1]
+    }
+  }
+}

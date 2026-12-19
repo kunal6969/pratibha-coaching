@@ -1,0 +1,4 @@
+# User crontab for the Linux account running the website.
+# Use the same Node 24 installation, project root and private .env.local as the web process.
+PATH=/usr/local/bin:/usr/bin:/bin
+* * * * * cd /srv/pratibha && test -r .env.local && flock -n . npm run mail
